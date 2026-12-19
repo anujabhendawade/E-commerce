@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | ShopEase</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>ShopEase</span>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a th:href="@{/admin-dashboard}" class="menu-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a th:href="@{/admin/products}" class="menu-item">
+                <i class="fa-solid fa-box"></i>
+                Products
+            </a>
+
+            <a th:href="@{/admin/categories}" class="menu-item">
+                <i class="fa-solid fa-layer-group"></i>
+                Categories
+            </a>
+
+            <a th:href="@{/admin/orders}" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Orders
+            </a>
+
+            <a th:href="@{/admin/customers}" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </a>
+
+            <p class="menu-heading">MANAGEMENT</p>
+
+            <a th:href="@{/admin/payments}" class="menu-item">
+                <i class="fa-solid fa-credit-card"></i>
+                Payments
+            </a>
+
+            <a th:href="@{/admin/reports}" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </a>
+
+            <a th:href="@{/admin/inventory}" class="menu-item">
+                <i class="fa-solid fa-warehouse"></i>
+                Inventory
+            </a>
+
+            <p class="menu-heading">SETTINGS</p>
+
+            <a th:href="@{/admin-profile}" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+            <a th:href="@{/admin/settings}" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <a th:href="@{/logout}" class="menu-item logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP NAVBAR -->
+        <header class="top-navbar">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back, <strong th:text="${user.username}">Admin</strong>!</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+
+                <button class="icon-btn" type="button">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <a th:href="@{/admin-profile}" class="profile-section">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <strong th:text="${user.username}">Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="content-area">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Overview</h1>
+                    <p>Here's what's happening with your store today.</p>
+                </div>
+
+                <a th:href="@{/admin/products/add}" class="primary-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Product
+                </a>
+            </div>
+
+
+            <!-- STATISTICS CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Revenue</span>
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                    </div>
+                    <h2>₹<span th:text="${totalRevenue ?: '0'}">0</span></h2>
+                    <p class="stat-description">Overall store revenue</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Orders</span>
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                    </div>
+                    <h2 th:text="${totalOrders ?: 0}">0</h2>
+                    <p class="stat-description">Orders received</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                    </div>
+                    <h2 th:text="${totalProducts ?: 0}">0</h2>
+                    <p class="stat-description">Products in store</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Customers</span>
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <h2 th:text="${totalCustomers ?: 0}">0</h2>
+                    <p class="stat-description">Registered customers</p>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="section-card">
+
+                <div class="section-header">
+                    <h3>Quick Actions</h3>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a th:href="@{/admin/products/add}" class="action-card">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Product</span>
+                    </a>
+
+                    <a th:href="@{/admin/orders}" class="action-card">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Manage Orders</span>
+                    </a>
+
+                    <a th:href="@{/admin/categories}" class="action-card">
+                        <i class="fa-solid fa-folder-plus"></i>
+                        <span>Add Category</span>
+                    </a>
+
+                    <a th:href="@{/admin/customers}" class="action-card">
+                        <i class="fa-solid fa-user-group"></i>
+                        <span>View Customers</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ORDERS -->
+            <div class="section-card">
+
+                <div class="section-header">
+                    <div>
+                        <h3>Recent Orders</h3>
+                        <p>Latest customer orders</p>
+                    </div>
+
+                    <a th:href="@{/admin/orders}" class="view-all">
+                        View All <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="order : ${recentOrders}">
+                            <td th:text="${order.orderId}">#1001</td>
+                            <td th:text="${order.customerName}">Rahul</td>
+                            <td th:text="${order.orderDate}">01 Dec 2026</td>
+                            <td>₹<span th:text="${order.totalAmount}">2500</span></td>
+                            <td>
+                                <span class="status-badge"
+                                      th:classappend="${order.status == 'Delivered'} ? ' delivered' :
+                                      (${order.status == 'Pending'} ? ' pending' : ' cancelled')"
+                                      th:text="${order.status}">
+                                    Delivered
+                                </span>
+                            </td>
+                            <td>
+                                <a th:href="@{/admin/orders/{id}(id=${order.orderId})}"
+                                   class="view-btn">View</a>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(recentOrders)}">
+                            <td colspan="6" class="empty-message">
+                                No orders available yet.
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOW STOCK PRODUCTS -->
+            <div class="section-card">
+
+                <div class="section-header">
+                    <div>
+                        <h3>Low Stock Products</h3>
+                        <p>Products that need restocking</p>
+                    </div>
+
+                    <a th:href="@{/admin/inventory}" class="view-all">
+                        Manage Inventory
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>SKU</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:each="product : ${lowStockProducts}">
+                            <td th:text="${product.productName}">Laptop</td>
+                            <td th:text="${product.sku}">SKU001</td>
+                            <td>₹<span th:text="${product.price}">50000</span></td>
+                            <td>
+                                <span class="stock-warning"
+                                      th:text="${product.stock}">3</span>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(lowStockProducts)}">
+                            <td colspan="4" class="empty-message">
+                                No low-stock products.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                © 2026 ShopEase Admin Panel. All Rights Reserved.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

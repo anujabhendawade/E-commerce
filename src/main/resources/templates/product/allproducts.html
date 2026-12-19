@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Products | AadiandJava</title>
+
+   <link rel="stylesheet" th:href="@{/product.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="nav-left">
+            <a th:href="@{/home}" class="brand">Aadi<span>and</span>Java</a>
+        </div>
+        
+     
+
+        <div class="nav-right">
+            
+            <a th:href="@{/admin-dashboard}">  
+                <button type="submit" class="logout-btn">
+                    Dashboard
+                </button>
+                </a>
+               <a th:href="@{/logout}">  
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+                </a>
+            
+        </div>
+
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="page-header">
+            <div>
+                <h2>All Products</h2>
+                <p>Manage and view your inventory products</p>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <h3 class="success-message"
+            th:if="${successMessage != null}"
+            th:text="${successMessage}">
+        </h3>
+
+        <!-- Product Table -->
+        <div class="table-actions">
+    <a th:href="@{/admin/products/add}" class="add-product-btn">
+        + Add New Product
+    </a>
+</div>
+        <div class="table-container">
+
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="product : ${products}">
+
+                        <td th:text="${product.id}"></td>
+
+                        <td class="product-name"
+                            th:text="${product.name}">
+                        </td>
+
+                        <td th:text="${product.description}"></td>
+
+                        <td>
+                            <span class="category-badge"
+                                  th:text="${product.category}">
+                            </span>
+                        </td>
+
+                        <td class="price"
+                            th:text="${'₹' + product.price}">
+                        </td>
+
+                        <td>
+                            <span class="qty-badge"
+                                  th:text="${product.qty}">
+                            </span>
+                        </td>
+                        
+                      <td class="action-buttons">
+
+    <a th:href="@{/admin/products/update?(id=${product.id})}"
+       class="update-btn">
+        <i class="fa-solid fa-pen-to-square"></i> Update
+    </a>
+
+    <a th:href="@{/admin/products/delete/{id}(id=${product.id})}" 
+       class="delete-btn">
+        <i class="fa-solid fa-trash"></i> Delete
+    </a>
+
+</td>
+                      
+
+                    </tr>
+                    
+                   
+                      
+                   
+
+                    <tr th:if="${#lists.isEmpty(products)}">
+                        <td colspan="6" class="empty-message">
+                            No products available!
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | Online Shopping</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="header.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+  <header class="main-header">
+
+    <div class="header-container">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <a th:href="@{home}">
+              Aadiand<span>Java</span>
+            </a>
+        </div>
+
+        <!-- SEARCH BOX -->
+        <div class="search-container">
+
+            <input type="text"
+                   placeholder="Search for products, brands and more...">
+
+            <button type="button">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </div>
+
+        <!-- HEADER ACTIONS -->
+        <div class="header-actions">
+
+             <a th:href="@{main-registration}">
+                    <i class="fa-solid fa-person-circle-plus"></i>
+                    Register
+                </a>
+
+                <a th:href="@{main-login}">
+                   <i class="fa-solid fa-user-lock"></i>
+                    Login
+                </a>
+
+                <a href="#">
+                  <i class="fa-solid fa-question"></i>
+                    Help
+                </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- NAVIGATION BAR -->
+
+<nav class="main-navbar">
+
+    <div class="navbar-container">
+
+        <a href="index.html" class="nav-link">
+            <i class="fa-solid fa-house"></i> Home
+        </a>
+
+        <a href="products.html" class="nav-link">
+            All Products
+        </a>
+
+        <a href="electronics.html" class="nav-link">
+            Electronics
+        </a>
+
+        <a href="fashion.html" class="nav-link">
+            Fashion
+        </a>
+
+        <a href="mobiles.html" class="nav-link">
+            Mobiles
+        </a>
+
+        <a href="home-kitchen.html" class="nav-link">
+            Home & Kitchen
+        </a>
+
+        <a href="beauty.html" class="nav-link">
+            Beauty
+        </a>
+
+        <a href="offers.html" class="nav-link offer-link">
+            <i class="fa-solid fa-tag"></i> Offers
+        </a>
+
+    </div>
+
+</nav>
+
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="offer-tag">BIGGEST SALE OF THE SEASON</p>
+
+            <h1>Discover Amazing<br>Products & Deals</h1>
+
+            <p>
+                Shop your favourite products at unbelievable prices.
+                Quality products, amazing offers and fast delivery.
+            </p>
+
+            <button class="shop-btn">Shop Now <i class="fa-solid fa-arrow-right"></i></button>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=900"
+                 alt="Shopping sale">
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES SECTION -->
+    <section class="categories">
+
+        <div class="section-heading">
+            <h2>Shop By Category</h2>
+            <a href="#">View All →</a>
+        </div>
+
+        <div class="category-container">
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
+                <h3>Electronics</h3>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400" alt="Fashion">
+                <h3>Fashion</h3>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400" alt="Mobile">
+                <h3>Mobiles</h3>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400" alt="Kitchen">
+                <h3>Home & Kitchen</h3>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400" alt="Beauty">
+                <h3>Beauty</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="products">
+
+        <div class="section-heading">
+            <h2>Trending Products</h2>
+            <a href="#">View All →</a>
+        </div>
+
+        <div class="product-container">
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card">
+
+                <div class="discount">25% OFF</div>
+
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+                     alt="Headphones">
+
+                <div class="product-info">
+                    <h3>Premium Headphones</h3>
+                    <p class="rating">★★★★★ <span>(120 Reviews)</span></p>
+
+                    <div class="price">
+                        ₹1,499
+                        <del>₹1,999</del>
+                    </div>
+
+                    <button>Add to Cart</button>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card">
+
+                <div class="discount">20% OFF</div>
+
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+                     alt="Smart Watch">
+
+                <div class="product-info">
+                    <h3>Smart Watch</h3>
+                    <p class="rating">★★★★★ <span>(85 Reviews)</span></p>
+
+                    <div class="price">
+                        ₹2,399
+                        <del>₹2,999</del>
+                    </div>
+
+                    <button>Add to Cart</button>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card">
+
+                <div class="discount">30% OFF</div>
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                     alt="Sports Shoes">
+
+                <div class="product-info">
+                    <h3>Sports Shoes</h3>
+                    <p class="rating">★★★★☆ <span>(95 Reviews)</span></p>
+
+                    <div class="price">
+                        ₹1,399
+                        <del>₹1,999</del>
+                    </div>
+
+                    <button>Add to Cart</button>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+            <div class="product-card">
+
+                <div class="discount">15% OFF</div>
+
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500"
+                     alt="Camera">
+
+                <div class="product-info">
+                    <h3>Digital Camera</h3>
+                    <p class="rating">★★★★★ <span>(70 Reviews)</span></p>
+
+                    <div class="price">
+                        ₹8,499
+                        <del>₹9,999</del>
+                    </div>
+
+                    <button>Add to Cart</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SPECIAL OFFER BANNER -->
+    <section class="special-offer">
+
+        <div>
+            <p>LIMITED TIME OFFER</p>
+            <h2>Up To 50% OFF</h2>
+            <h3>On Selected Products</h3>
+
+            <button>Explore Offers</button>
+        </div>
+
+        <div class="offer-icon">
+            <i class="fa-solid fa-gift"></i>
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section class="features">
+
+        <div class="feature-card">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Free Delivery</h3>
+            <p>Free delivery on selected orders.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Secure Payment</h3>
+            <p>100% secure payment options.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-rotate-left"></i>
+            <h3>Easy Returns</h3>
+            <p>Hassle-free return policy.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>We're always here to help.</p>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <h2>Shop<span>Ease</span></h2>
+                <p>
+                    Your one-stop destination for online shopping.
+                    Discover quality products at amazing prices.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Products</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Customer Support</h3>
+                <a href="#">My Account</a>
+                <a href="#">Orders</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Return Policy</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                    <i class="fa-brands fa-x-twitter"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 ShopEase. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

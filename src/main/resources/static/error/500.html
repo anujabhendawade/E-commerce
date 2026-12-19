@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>500 - Internal Server Error | AadiAndJava</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #101828, #172554, #312e81);
+    color: white;
+}
+
+.error-container {
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    padding: 50px 30px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.error-code {
+    font-size: 110px;
+    font-weight: 800;
+    color: #ff6b35;
+    line-height: 1.2;
+    text-shadow: 0 5px 20px rgba(255,107,53,0.3);
+}
+
+.error-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+p {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #ff6b35;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #e65320;
+    transform: translateY(-3px);
+}
+
+.brand {
+    margin-top: 35px;
+    font-size: 15px;
+    color: #94a3b8;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: #ff6b35;
+    font-weight: bold;
+}
+
+@media(max-width: 480px) {
+    .error-code {
+        font-size: 80px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .error-container {
+        padding: 35px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="error-container">
+
+    <div class="error-icon">⚠️</div>
+
+    <div class="error-code">500</div>
+
+    <h1>Internal Server Error!</h1>
+
+    <p>
+        Oops! Something went wrong on our server.
+        We are working to fix the issue.
+        Please try again after some time.
+    </p>
+
+    <a href="/" class="btn">← Back to Home</a>
+
+    <div class="brand">
+        Powered by <span>AadiAndJava</span>
+    </div>
+
+</div>
+
+</body>
+</html>

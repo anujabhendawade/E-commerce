@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link  rel="stylesheet" th:href="@{/header.css}" >
+
+<link  rel="stylesheet" th:href="@{/main-registration.css}" >
+   <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="main-header">
+
+    <div class="header-container">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <a th:href="@{home}">
+              Aadiand<span>Java</span>
+            </a>
+        </div>
+
+        <!-- SEARCH BOX -->
+        <div class="search-container">
+
+            <input type="text"
+                   placeholder="Search for products, brands and more...">
+
+            <button type="button">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </div>
+
+        <!-- HEADER ACTIONS -->
+        <div class="header-actions">
+
+             <a th:href="@{main-registration}">
+                    <i class="fa-solid fa-person-circle-plus"></i>
+                    Register
+                </a>
+
+                <a th:href="@{main-login}">
+                   <i class="fa-solid fa-user-lock"></i>
+                    Login
+                </a>
+
+                <a href="#">
+                  <i class="fa-solid fa-question"></i>
+                    Help
+                </a>
+
+        </div>
+
+    </div>
+
+</header>
+ <div class="auth-buttons">
+
+    <a th:href="@{admin-registration}" class="admin-register-btn">
+        Admin Registration
+    </a>
+
+    <a th:href="@{user-registration}" class="user-register-btn">
+        User Registration
+    </a>
+
+</div>
+
+</body>
+</html>

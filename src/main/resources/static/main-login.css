@@ -1,0 +1,44 @@
+/* Common Button Styling */
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px;
+}
+
+.auth-buttons a {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+
+/* Admin Registration Button */
+.admin-register-btn {
+    background-color: #212529;
+    color: white;
+    border: 2px solid #212529;
+}
+
+.admin-register-btn:hover {
+    background-color: #495057;
+    border-color: #495057;
+    color: white;
+}
+
+
+/* User Registration Button */
+.user-register-btn {
+    background-color: #007bff;
+    color: white;
+    border: 2px solid #007bff;
+}
+
+.user-register-btn:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    color: white;
+}

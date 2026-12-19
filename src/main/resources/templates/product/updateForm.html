@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Update Product | Aadiandjava</title>
+
+<link rel="stylesheet" th:href="@{/product-form.css}">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+
+
+<body>
+
+	<!-- NAVBAR -->
+	<nav class="navbar">
+
+		<div class="navbar-brand">
+			<i class="fa-solid fa-bag-shopping"></i> Aadiandjava
+		</div>
+
+		<div class="navbar-actions">
+
+			<a th:href="@{/admin-dashboard}" class="btn btn-back"> <i
+				class="fa-solid fa-arrow-left"></i> Back
+			</a> <a th:href="@{/logout}" class="btn btn-logout"> <i
+				class="fa-solid fa-right-from-bracket"></i> Logout
+			</a>
+
+		</div>
+
+	</nav>
+
+
+	<!-- MAIN CONTAINER -->
+	<main class="main-container">
+
+		<div class="form-card">
+
+			<div class="form-header">
+				<div class="header-icon">
+					<i class="fa-solid fa-box-open"></i>
+				</div>
+
+				<h2>Update Product</h2>
+
+			</div>
+
+
+			<!-- PRODUCT FORM -->
+			<form th:action="@{/product/save}" th:object="${product}"
+				method="post">
+				
+				<input type="hidden" th:field="*{id}" />
+
+				<div class="form-group">
+
+					<p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+					<label for="name">Product Name</label>
+
+					<div class="input-wrapper">
+						<i class="fa-solid fa-tag"></i> <input type="text" id="name"
+							th:field="*{name}" placeholder="Enter product name">
+					</div>
+
+				</div>
+
+
+				<div class="form-group">
+
+					<p th:if="${#fields.hasErrors('description')}"
+						th:errors="*{description}"></p>
+					<label for="description">Product Description</label>
+
+					<div class="input-wrapper textarea-wrapper">
+						<i class="fa-solid fa-align-left"></i>
+
+						<textarea id="description" th:field="*{description}"
+							placeholder="Enter product description" rows="4"></textarea>
+					</div>
+
+				</div>
+				
+				<button type="button"
+        onclick="generateDescription()"
+        class="btn btn-primary">
+    ✨ Generate with Gemini AI
+       </button>
+				
+				<div class="form-group">
+
+					<p th:if="${#fields.hasErrors('category')}"
+						th:errors="*{category}"></p>
+					<label for="category">Product Category</label>
+
+					<div class="input-wrapper textarea-wrapper">
+						
+
+                       <select id="category" th:field="*{category}">
+						<option value="">Select category</option>
+						<option value="Electronics">Electronics</option>
+						<option value="Clothing">Clothing</option>
+						<option value="Books">Books</option>
+						<option value="Home & Kitchen">Home & Kitchen</option>
+						<option value="Sports & Outdoors">Sports & Outdoors</option>
+						</select>
+					</div>
+
+				</div>
+
+
+				<div class="form-row">
+
+					<div class="form-group">
+
+						<p th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+
+						<label for="price">Price (₹)</label>
+
+						<div class="input-wrapper">
+							<i class="fa-solid fa-indian-rupee-sign"></i> <input
+								type="number" id="price" th:field="*{price}"
+								placeholder="Enter price">
+						</div>
+
+					</div>
+
+
+					<div class="form-group">
+						<p th:if="${#fields.hasErrors('qty')}" th:errors="*{qty}"></p>
+
+						<label for="qty">Quantity</label>
+
+						<div class="input-wrapper">
+							<i class="fa-solid fa-cubes"></i> <input type="number" id="qty"
+								th:field="*{qty}" placeholder="Enter quantity">
+						</div>
+
+					</div>
+
+				</div>
+
+
+				<button type="submit" class="save-btn">
+					<i class="fa-solid fa-floppy-disk"></i> Update Product
+				</button>
+
+			</form>
+
+		</div>
+
+	</main>
+
+
+	<footer class="footer"> © 2026 Aadiandjava. All Rights
+		Reserved. </footer>
+<script type="text/javascript">
+
+
+async function generateDescription() {
+
+    const product = {
+        productName: document.getElementById("name").value,
+        category: document.getElementById("category").value,
+      
+    };
+
+    try {
+
+        const response = await fetch(
+            "/api/ai/generate-description",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(product)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Description generation failed");
+        }
+
+        const description = await response.text();
+
+        document.getElementById("description").value =
+            description;
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+</script>
+</body>
+</html>

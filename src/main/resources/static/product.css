@@ -1,0 +1,269 @@
+
+/* Global CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263238;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    height: 70px;
+    background: #172554;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 45px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Brand */
+.brand {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.brand span {
+    color: #38bdf8;
+}
+/* Table Actions */
+.table-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+}
+
+/* Add Product Button */
+.add-product-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.add-product-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+/* Logout */
+.logout-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* Main Container */
+.container {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    color: #172554;
+    margin-bottom: 7px;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Success Message */
+.success-message {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 13px 18px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+/* Table Container */
+.table-container {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+/* Table Header */
+thead {
+    background: #eff6ff;
+}
+
+th {
+    color: #1e3a8a;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    padding: 17px 15px;
+    white-space: nowrap;
+}
+
+/* Table Body */
+td {
+    padding: 17px 15px;
+    font-size: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #475569;
+}
+
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Product Name */
+.product-name {
+    font-weight: 700;
+    color: #172554;
+}
+
+/* Category */
+.category-badge {
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Price */
+.price {
+    font-weight: 700;
+    color: #15803d;
+}
+
+/* Quantity */
+.qty-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+/* Actions Column */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+/* Update Button */
+.update-btn {
+    background: #2563eb;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.update-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Delete Button */
+.delete-btn {
+    background: #ef4444;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+/* Empty Products */
+.empty-message {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 0 18px;
+        height: 65px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .container {
+        margin: 25px auto;
+        padding: 0 12px;
+    }
+
+    .page-header h2 {
+        font-size: 23px;
+    }
+
+    .table-container {
+        padding: 12px;
+    }
+
+}

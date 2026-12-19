@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Profile</title>
+<link rel="stylesheet" th:href="profile.css">
+</head>
+<body>
+
+<main class="profile-card">
+    <h2 class="profile-title">Admin Profile</h2>
+
+    <dl class="profile-details">
+        <div class="profile-row">
+            <dt>ID</dt>
+            <dd th:text="${user.id}"></dd>
+        </div>
+        <div class="profile-row">
+            <dt>Username</dt>
+            <dd th:text="${user.username}"></dd>
+        </div>
+        <div class="profile-row">
+            <dt>Role</dt>
+            <dd th:text="${user.role}"></dd>
+        </div>
+        <div class="profile-row">
+            <dt>Mobile No</dt>
+            <dd th:text="${user.mobileNo}"></dd>
+        </div>
+        <div class="profile-row">
+            <dt>Address</dt>
+            <dd th:text="${user.address}"></dd>
+        </div>
+        <div class="profile-row">
+            <dt>Gender</dt>
+            <dd th:text="${user.gender}"></dd>
+        </div>
+    </dl>
+
+    <a th:href="@{admin-dashboard}" class="back-link">Back to dashboard</a>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Registration | AadiandJava</title>
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="header.css">
+
+    <!-- Registration CSS -->
+    <link rel="stylesheet" href="admin-register.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- COMMON HEADER -->
+
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <div class="logo">
+                <a th:href="@{home}">
+                    Aadiand<span>Java</span>
+                </a>
+            </div>
+
+            <div class="search-container">
+
+                <input type="text"
+                       placeholder="Search for products, brands and more...">
+
+                <button type="button" id="btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </div>
+
+            <div class="header-actions">
+
+                <a th:href="@{admin-registration}">
+                    <i class="fa-solid fa-person-circle-plus"></i>
+                    Register
+                </a>
+
+                <a th:href="@{admin-login}">
+                    <i class="fa-solid fa-user-lock"></i>
+                    Login
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-question"></i>
+                    Help
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="main-navbar">
+
+        <div class="navbar-container">
+
+            <a th:href="@{home}" class="nav-link">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+
+            <a href="#" class="nav-link">All Products</a>
+            <a href="#" class="nav-link">Electronics</a>
+            <a href="#" class="nav-link">Fashion</a>
+            <a href="#" class="nav-link">Mobiles</a>
+            <a href="#" class="nav-link">Home & Kitchen</a>
+            <a href="#" class="nav-link">Beauty</a>
+
+            <a href="#" class="nav-link offer-link">
+                <i class="fa-solid fa-tag"></i> Offers
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ADMIN REGISTRATION SECTION -->
+
+    <section class="register-section">
+
+        <div class="register-container">
+
+            <!-- ICON -->
+
+            <div class="register-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <h2>Admin Registration</h2>
+
+            <p class="register-subtitle">
+                Create your admin account to get started.
+            </p>
+
+
+            <form th:action="@{/process-admin-registratation}"
+                  method="post" th:object="${adminuser}">
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+            <p style="color:Red" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+                    <label>Username</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input type="text"
+                               placeholder="Enter Username"
+                               name="username"
+                               th:field="*{username}"
+                             >
+                    </div>
+
+                </div>
+
+
+             
+<!-- PASSWORD -->
+
+<div class="form-group">
+
+    <p style="color:red"
+       th:if="${#fields.hasErrors('password')}"
+       th:errors="*{password}">
+    </p>
+
+    <label>Password</label>
+
+    <div class="input-box">
+
+        <i class="fa-solid fa-lock"></i>
+
+        <input type="password"
+               placeholder="Enter Password"
+               name="password"
+               id="password"
+               th:field="*{password}">
+
+        <i class="fa-solid fa-eye"
+           id="togglePassword"
+           style="cursor:pointer;">
+        </i>
+
+    </div>
+
+</div>
+
+
+
+                <!-- MOBILE NUMBER -->
+
+                <div class="form-group">
+            <p style="color:Red" th:if="${#fields.hasErrors('mobileNo')}" th:errors="*{mobileNo}"></p>
+
+                    <label>Mobile Number</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input type="tel"
+                               placeholder="Enter Mobile Number"
+                               name="mobileNo"
+                            
+                               th:field="*{mobileNo}"
+                               >
+                    </div>
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group">
+            <p style="color:Red" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></p>
+
+                    <label>Address</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <input type="text"
+                               placeholder="Enter Address"
+                               name="address"
+                                th:field="*{address}"
+                               >
+                    </div>
+
+                </div>
+
+
+                <!-- GENDER -->
+
+                <div class="form-group">
+            <p style="color:Red" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></p>
+
+                    <label>Gender</label>
+
+                    <div class="gender-box">
+
+                        <label>
+                            <input type="radio"
+                                   name="gender"
+                                   value="Male"
+                                    th:field="*{gender}"
+                                   >
+                            <i class="fa-solid fa-person"></i>
+                            Male
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="gender"
+                                   value="Female" 
+                                   th:field="*{gender}">
+                                   
+                            <i class="fa-solid fa-person-dress"></i>
+                            Female
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a th:href="@{/admin-login}">
+                    Login Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+<script type="text/javascript">
+const togglePassword = document.getElementById("togglePassword");
+
+const password = document.getElementById("password");
+
+togglePassword.addEventListener("click", function () {
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        togglePassword.classList.remove("fa-eye");
+        togglePassword.classList.add("fa-eye-slash");
+
+    } else {
+
+        password.type = "password";
+
+        togglePassword.classList.remove("fa-eye-slash");
+        togglePassword.classList.add("fa-eye");
+
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>

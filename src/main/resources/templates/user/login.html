@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Login</title>
+
+    <!-- Header CSS -->
+
+    <!-- Login CSS -->
+    <link rel="stylesheet" th:href="@{/user-login.css}">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <div class="logo">
+                <a th:href="@{/home}">
+                    Aadiand<span>Java</span>
+                </a>
+            </div>
+
+            <div class="search-container">
+
+                <input type="text"
+                       placeholder="Search for products, brands and more...">
+
+                <button type="button" id="btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </div>
+
+            <div class="header-actions">
+
+                <a th:href="@{/user-registration}">
+                    <i class="fa-solid fa-person-circle-plus"></i>
+                    Register
+                </a>
+
+                <a th:href="@{/user-login}">
+                    <i class="fa-solid fa-user-lock"></i>
+                    Login
+                </a>
+
+                <a th:href="@{/help}">
+                    <i class="fa-solid fa-question"></i>
+                    Help
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- User Login Section -->
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h2>User Login</h2>
+
+            <p class="subtitle">
+                Welcome back! Please login to your account.
+            </p>
+
+            <!-- Success Message -->
+            <h3 class="success-msg" th:text="${successMsg}"></h3>
+
+            <!-- Error Message -->
+            <h3 class="error-msg" th:text="${errorMsg}"></h3>
+
+
+            <form th:action="@{/process-user-login}" method="post">
+
+                <div class="input-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           required>
+
+                </div>
+
+
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox" name="rememberMe">
+                        Remember Me
+                    </label>
+
+                    <a th:href="@{/forgot-password}">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+
+            <p class="register-link">
+
+                Don't have an account?
+
+                <a th:href="@{/user-registration}">
+                    Register Here
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
